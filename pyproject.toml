@@ -15,16 +15,16 @@ dependencies = [
     "openpyxl",
     "cachetools",
     "orcid",
-    "oarepo[rdm,tests]>=14,<15",
+    "oarepo>=15.0.0b10.dev0,<16",
     "tqdm",
     "pyld>=3.2.0,<4.0.0",
     "requests",
-    "oarepo-runtime>=8.0.0,<9.0.0",
-    "oarepo-ui>=14.0.0,<15.0.0",
+    "oarepo-runtime>=9.0.0a1,<10.0.0",
+    "oarepo-ui>=15.0.0a2,<16.0.0",
 
     # invenio dependencies
     "invenio-search>=3.0.0,<4.0.0",
-    "invenio-vocabularies>=13.0.0,<14.0.0",
+    "invenio-vocabularies>=15.0.1,<16.0.0",
 ]
 
 [project.urls]
@@ -38,7 +38,7 @@ dev = [
     "isort",
 ]
 tests = [
-    "pytest>=7.1.2",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
     "pytest-mock",
     "pytest-invenio>=4.0.0,<5.0.0",
     "types-requests",
@@ -48,9 +48,6 @@ tests = [
 
     # time machine for datetime tests
     "time-machine>=3.5.0"
-]
-oarepo14 = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
 ]
 
 [project.entry-points."invenio_base.apps"]
@@ -115,3 +112,6 @@ testpaths = ["tests"]
 [tool.mypy]
 # Ignore missing type hints for some third-party libraries
 ignore_missing_imports = true
+
+[tool.uv.sources]
+oarepo-ui = { path = "../oarepo-ui", editable = true }
