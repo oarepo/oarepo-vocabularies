@@ -112,6 +112,3 @@ testpaths = ["tests"]
 [tool.mypy]
 # Ignore missing type hints for some third-party libraries
 ignore_missing_imports = true
-
-[tool.uv.sources]
-oarepo-ui = { path = "../oarepo-ui", editable = true }
