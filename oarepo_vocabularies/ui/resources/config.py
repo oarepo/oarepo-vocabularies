@@ -36,7 +36,7 @@ from oarepo_vocabularies.ui.resources.components.vocabulary_type_and_props impor
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterable, Mapping
     from typing import Any
 
     from flask.typing import ErrorHandlerCallable
@@ -52,10 +52,10 @@ class VocabularyTypeValidationSchema(ma.Schema):
     vocabulary_type = ma.fields.String()
 
     @override
-    def load(self, data: Mapping[str, Any], *args: Any, **kwargs: Any) -> dict | None:
+    def load(self, data: Mapping[str, Any] | Iterable[Mapping[str, Any]], *args: Any, **kwargs: Any) -> dict | None:
         """Load marshmallow data and validate vocabulary type existence."""
         _, _ = args, kwargs
-        vocabulary_type = data.get("type")
+        vocabulary_type = cast("Mapping[str, Any]", data).get("type")
 
         try:
             if db.session.query(VocabularyType).filter_by(id=vocabulary_type).one_or_none():
