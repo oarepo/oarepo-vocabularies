@@ -19,7 +19,9 @@ theme = WebpackThemeBundle(
                 "oarepo_vocabularies_detail": "./js/oarepo_vocabularies_ui/detail/app.js",
                 "oarepo_vocabularies_form": "./js/oarepo_vocabularies_ui/form/app.js",
             },
-            "dependencies": {},
+            "dependencies": {
+                "react-router-dom": "^6.3.0",
+            },
             "devDependencies": {},
             "aliases": {
                 "@translations/oarepo_vocabularies_ui": "./translations/oarepo_vocabularies_ui",
