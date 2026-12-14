@@ -15,7 +15,7 @@ dependencies = [
     "openpyxl",
     "cachetools",
     "orcid",
-    "oarepo[rdm,tests]>=14,<15",
+    "oarepo>=14,<15",
     "tqdm",
     "pyld>=3.2.0,<4.0.0",
     "requests",
