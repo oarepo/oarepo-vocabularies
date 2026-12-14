@@ -32,15 +32,14 @@ Homepage = "https://github.com/oarepo/oarepo-vocabularies"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.1.2",
+    "oarepo[tests]>=14,<15",
     "black",
     "autoflake",
     "isort",
 ]
 tests = [
-    "pytest>=7.1.2",
+    "oarepo[tests]>=14,<15",
     "pytest-mock",
-    "pytest-invenio>=4.0.0,<5.0.0",
     "types-requests",
 
     # invenio dependencies
@@ -48,9 +47,6 @@ tests = [
 
     # time machine for datetime tests
     "time-machine>=3.5.0"
-]
-oarepo14 = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
 ]
 
 [project.entry-points."invenio_base.apps"]
