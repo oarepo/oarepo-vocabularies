@@ -36,7 +36,7 @@ class HierarchyObject:
             raise ValueError("Record must have a database model to be able to access hierarchy data")
 
         # the hierarchy_metadata is a reverse relationship which ty does not see, so we ignore the unresolved-attribute
-        self._hierarchy_data: VocabularyHierarchy = _model.hierarchy_metadata  # ty: ignore[unresolved-attribute]
+        self._hierarchy_data: VocabularyHierarchy = _model.hierarchy_metadata  # ty: ignore[missing-attribute]
 
         if self._hierarchy_data is None:
             # Opensearch result creates transient self._record.model so that hiearchy_metadata is not loaded from the DB
